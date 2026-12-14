@@ -87,33 +87,57 @@ Step 6: Verify the output
 ```
 
 
+
 from machine import Pin
 from time import sleep
-
-# GPIO configuration
 red = Pin(15, Pin.OUT)
 yellow = Pin(14, Pin.OUT)
 green = Pin(13, Pin.OUT)
 
+button = Pin(12, Pin.IN, Pin.PULL_UP)
+
+# Initial traffic signal
+green.on()
+yellow.off()
+red.off()
+
+print("GREEN - Vehicles Can Move")
+
 while True:
 
-    # RED ON
-    red.on()
-    yellow.off()
-    green.off()
-    sleep(5)
+    if button.value() == 0:
 
-    # GREEN ON
-    red.off()
-    yellow.off()
-    green.on()
-    sleep(5)
+        sleep(0.05)
 
-    # YELLOW ON
-    red.off()
-    yellow.on()
-    green.off()
-    sleep(2)
+        if button.value() == 0:
+
+            # Yellow signal
+            green.off()
+            yellow.on()
+            red.off()
+
+            print("YELLOW - Vehicles Slow Down")
+            sleep(2)
+
+            # Red signal
+            yellow.off()
+            red.on()
+
+            print("RED - Vehicles Stop")
+            sleep(5)
+
+            # Green signal
+            red.off()
+            green.on()
+
+            print("GREEN - Vehicles Can Move")
+
+            # Wait for button release
+            while button.value() == 0:
+                sleep(0.05)
+
+    sleep(0.05)
+
 
 ```
 ##  Circuit Connection
