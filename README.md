@@ -86,34 +86,34 @@ Step 6: Verify the output
 ##  Python code
 ```
 
-import RPi.GPIO as GPIO
-import time
 
-GPIO.setmode(GPIO.BCM)
+from machine import Pin
+from time import sleep
 
-red = 17
-yellow = 27
-green = 22
-
-GPIO.setup(red, GPIO.OUT)
-GPIO.setup(yellow, GPIO.OUT)
-GPIO.setup(green, GPIO.OUT)
+# GPIO configuration
+red = Pin(15, Pin.OUT)
+yellow = Pin(14, Pin.OUT)
+green = Pin(13, Pin.OUT)
 
 while True:
-    GPIO.output(red, 1)
-    GPIO.output(yellow, 0)
-    GPIO.output(green, 0)
-    time.sleep(5)
 
-    GPIO.output(red, 0)
-    GPIO.output(yellow, 0)
-    GPIO.output(green, 1)
-    time.sleep(5)
+    # RED ON
+    red.on()
+    yellow.off()
+    green.off()
+    sleep(5)
 
-    GPIO.output(red, 0)
-    GPIO.output(yellow, 1)
-    GPIO.output(green, 0)
-    time.sleep(2)
+    # GREEN ON
+    red.off()
+    yellow.off()
+    green.on()
+    sleep(5)
+
+    # YELLOW ON
+    red.off()
+    yellow.on()
+    green.off()
+    sleep(2)
 
 ```
 ##  Circuit Connection
